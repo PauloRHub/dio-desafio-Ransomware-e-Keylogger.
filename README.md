@@ -1,8 +1,35 @@
 # Simulação de Malwares em python 
 Simulação em ambiente controlado VS Code para o projeto de desafio
-## Ransoware Simulado
-- Explicar o Script:
-- ![Ransomware] resultado em prints
+## Ransomware Simulado
+- Funções dentro do Script:
+Importações
+- `from cryptography.fernet import Fernet`: Importa a classe Fernet, usada para gerar chaves e realizar criptografia simétrica segura.
+- `import os`: Importa o módulo padrão do sistema operacional para navegar por pastas e manipular caminhos de arquivos.
+1. Gerar e salvar a chave:
+- `Fernet.generate_key()`: Cria uma chave criptográfica aleatória e única.
+- `open("chave.key", "wb")`: Cria o arquivo chave.key no modo de escrita binária (wb).
+- `chave_file.write(chave)`: Grava a chave gerada dentro do arquivo.
+2. Carregar a chave (carregar_chave)
+- `open("chave.key", "rb").read()`: Abre o arquivo chave.key em modo de leitura binária (rb) e retorna o conteúdo da chave para uso na memória.
+3. Criptografar arquivo (criptografar_arquivo)
+- `Fernet(chave)`: Inicializa o objeto de criptografia carregando a chave fornecida.
+- `open(arquivo, "rb") e file.read()`: Abre o arquivo alvo em modo binário e lê todo o seu conteúdo original.
+- `f.encrypt(dados)`: Transforma os bytes originais do arquivo em dados criptografados ilegíveis.
+- `open(arquivo, "wb") e file.write(...)`: Reabre o arquivo original em modo de escrita binária e substitui seu conteúdo pelos dados criptografados.
+4. Listar arquivos (encontrar_arquivos)
+- `os.walk(diretorio)`: Percorre recursivamente o diretório especificado (test_files) e todas as suas subpastas, retornando a raiz, subpastas e nomes de arquivos.
+- `os.path.join(raiz, nome)`: Une o caminho da pasta ao nome do arquivo para formar o caminho completo correto.
+- `if nome != ... and not nome.endswith(".key")`: Filtra a busca para evitar que o próprio script ou o arquivo da chave sejam criptografados.
+- `lista.append(caminho)`: Adiciona o caminho do arquivo válido à lista de alvos.
+5. Mensagem de aviso (criar_mensagem_resgate)
+- `open("RESGATE.txt", "w")`: Cria um arquivo de texto comum (w) no diretório atual.
+- `f.write(...)`: Escreve as linhas de texto simulando uma nota de instrução dentro do arquivo.
+6. Execução principal (main)
+- `gerar_chave() e carregar_chave()`: Cria a chave e a carrega em uma variável.
+- `encontrar_arquivos("test_files")`: Mapeia todos os arquivos dentro da pasta de teste test_files.
+- `for arquivo in arquivos:`: Percorre a lista encontrada, aplicando a função criptografar_arquivo em cada item.
+- `if __name__ == "__main__":`: Garante que a função main() só seja executada se o arquivo for rodado diretamente no terminal
+- ![Ransomware](images/nome-do-print.png)
 ## Keylogger Simulado
 - como funcionar a capturar de teclas com pynput e o envio automatico por email smtplib
 - colocar prints do resultado:
