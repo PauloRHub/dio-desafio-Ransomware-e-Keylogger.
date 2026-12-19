@@ -29,10 +29,16 @@ Importações
 - `encontrar_arquivos("test_files")`: Mapeia todos os arquivos dentro da pasta de teste test_files.
 - `for arquivo in arquivos:`: Percorre a lista encontrada, aplicando a função criptografar_arquivo em cada item.
 - `if __name__ == "__main__":`: Garante que a função main() só seja executada se o arquivo for rodado diretamente no terminal
-- ![Ransomware](images/nome-do-print.png)
+- Resultado: ![Ransomware](<ransomware/test_files/imagem de resultado de ransomware.png>)
 ## Keylogger Simulado
-- como funcionar a capturar de teclas com pynput e o envio automatico por email smtplib
-- colocar prints do resultado:
+1. Captura de teclas com pynput
+- `keyboard.Listener(on_press=on_press)` cria um "ouvinte" do sistema operacional para eventos de teclado e mantém o processo vivo com `listener.join()`.
+- A função `on_press(key)` tenta ler `key.char` para caracteres normais (letras, números, símbolos).
+- Quando é tecla especial (que não tem `.char`, caindo no `except AttributeError`), ela trata manualmente espaço `(" ")`, Enter `("\n")` e ignora modificadores como `Ctrl` ou `Shift`.
+2. Envio automático por e-mail com smtplib e Timer
+- `enviar_email()` verifica se há algo em `log`, monta a mensagem com `MIMEText`, abre conexão com `smtp.gmail.com` na porta `587`, ativa criptografia TLS (`starttls()`), autentica com `login(...)` e envia com `send_message(msg)`.
+- Só depois zera `log = ""` e agenda a próxima execução com `Timer(60, enviar_email).start()` (criando uma nova thread a cada ciclo).
+- Resultado: ![Ransomware](
 ### Reflexão sobre Defesa e Mitigação
 #### Como se proteger na prática:
 - Antivírus / EDR (detectam comportamentos suspeitos como criptografia em massa ou captura de teclado);
