@@ -46,5 +46,10 @@ Importações
 - Sandboxing (rodar arquivos desconhecidos em ambiente isolado);
 - Backup offline (regra 3-2-1) contra Ransomware;
 - Conscientização do usuário (não abrir anexos/links suspeitos).
+### Mitigação:
+- Use gerenciadores de senhas com preenchimento automático (autofill): Evita digitar senhas manualmente no teclado, neutralizando a captura tecla a tecla.
+- Ative MFA resistente a phishing (passkeys / FIDO2 / autenticador): Mesmo que uma senha seja capturada, o atacante não consegue entrar sem o segundo fator.
+- Isolamento imediato: Desconecte o equipamento infectado da rede (cabo/Wi-Fi), mas evite desligá-lo bruscamente antes da triagem se houver equipe de resposta analisando memória ou chaves temporárias.
+- Plano de resposta a incidentes (IRP): Tenha um passo a passo documentado para revogar credenciais comprometidas, limpar sistemas afetados e restaurar a partir dos backups limpos.
 ## Tecnologia Utilizadas
 - Python, bibliotecas cryptography e pynput, VS Code.
