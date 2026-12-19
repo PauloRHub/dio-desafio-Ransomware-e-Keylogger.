@@ -38,7 +38,7 @@ Importações
 2. Envio automático por e-mail com smtplib e Timer
 - `enviar_email()` verifica se há algo em `log`, monta a mensagem com `MIMEText`, abre conexão com `smtp.gmail.com` na porta `587`, ativa criptografia TLS (`starttls()`), autentica com `login(...)` e envia com `send_message(msg)`.
 - Só depois zera `log = ""` e agenda a próxima execução com `Timer(60, enviar_email).start()` (criando uma nova thread a cada ciclo).
-- Resultado: ![Ransomware](
+- Resultado: ![KEYLOGGER1](<KEYLOGGER1/imagem do resultado de exportação de dados.png>)
 ### Reflexão sobre Defesa e Mitigação
 #### Como se proteger na prática:
 - Antivírus / EDR (detectam comportamentos suspeitos como criptografia em massa ou captura de teclado);
